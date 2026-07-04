@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Study @ AUP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+font-family:'Inter',sans-serif;
+background:#000;
+overflow:hidden;
+}
+
+.hero{
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+}
+
+/* Background Video */
+
+.bg-video{
+position:absolute;
+top:50%;
+left:50%;
+width:100%;
+height:100%;
+object-fit:cover;
+transform:translate(-50%,-50%);
+z-index:-2;
+}
+
+/* Overlay */
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(9,22,48,.55);
+z-index:-1;
+}
+
+/* Content */
+
+.content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:900px;
+text-align:center;
+color:white;
+animation:fadeUp 1s ease;
+}
+
+.tag{
+color:#D6B14C;
+letter-spacing:5px;
+font-size:16px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:72px;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+p{
+font-size:22px;
+line-height:1.8;
+margin-bottom:45px;
+color:#ececec;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 45px;
+font-weight:700;
+text-decoration:none;
+transition:.3s;
+}
+
+.apply{
+background:#D6B14C;
+color:#111;
+}
+
+.apply:hover{
+background:white;
+transform:translateY(-5px);
+}
+
+.requirements{
+border:2px solid white;
+color:white;
+}
+
+.requirements:hover{
+background:white;
+color:#132B56;
+transform:translateY(-5px);
+}
+
+.scroll{
+position:absolute;
+bottom:35px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+letter-spacing:3px;
+font-size:14px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translate(-50%,0);
+}
+50%{
+transform:translate(-50%,10px);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translate(-50%,-40%);
+}
+to{
+opacity:1;
+transform:translate(-50%,-50%);
+}
+}
+
+@media(max-width:768px){
+
+.hero{
+height:80vh;
+}
+
+h1{
+font-size:42px;
+}
+
+p{
+font-size:18px;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+.btn{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="hero">
+
+<video
+class="bg-video"
+autoplay
+muted
+loop
+playsinline
+preload="auto"
+webkit-playsinline>
+
+<source src="https://res.cloudinary.com/n4xzg8du/video/upload/v1783155512/videoplayback_2_aenbsz.mp4" type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<div class="tag">
+STUDY @ AUP
+</div>
+
+<h1>
+Ready to Begin Your Journey?
+</h1>
+
+<p>
+Choose a better future for yourself. Enrollment for Academic Year 2026–2027 is now open. Become part of a Christ-centered community committed to excellence.
+</p>
+
+<div class="buttons">
+
+<a href="#" class="btn apply">
+Apply Online →
+</a>
+
+<a href="#" class="btn requirements">
+Admission Requirements
+</a>
+
+</div>
+
+</div>
+
+<div class="scroll">
+SCROLL DOWN ↓
+</div>
+
+</section>
+
+<script>
+
+window.addEventListener("load",()=>{
+
+const video=document.querySelector(".bg-video");
+
+video.muted=true;
+
+const playPromise=video.play();
+
+if(playPromise!==undefined){
+
+playPromise.catch(()=>{
+
+console.log("Autoplay blocked by browser.");
+
+});
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
